@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:noteds_app_5sia3/database/database_helper.dart';
 import 'package:noteds_app_5sia3/models/user_model.dart';
-import 'package:noteds_app_5sia3/notes/notes_screen.dart';
-
+import '../notes/notes_screen.dart';
 import 'create_account_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -43,8 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
 
-
-        //navigasi ke homepage
+// Navigasi ke halaman Notes jika login berhasil
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -90,11 +88,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Image.asset('lib/images/login.png', width: 300),
                   const SizedBox(height: 15),
-                  const Text(
+                  Text(
                     "Notes App",
                     style: TextStyle(
                       fontSize: 22,
-                      color: Colors.teal,
+                      color: Theme.of(context).colorScheme.primary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -107,7 +105,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      color: Colors.grey[200],
+                      color: Theme.of(context).colorScheme.surfaceVariant,
                     ),
                     child: TextFormField(
                       controller: usernameController,
@@ -133,7 +131,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      color: Colors.grey[200],
+                      color: Theme.of(context).colorScheme.surfaceVariant,
                     ),
                     child: TextFormField(
                       controller: passwordController,
@@ -172,7 +170,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
-                        backgroundColor: Colors.teal,
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
@@ -182,7 +179,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             "Login",
                             style: TextStyle(
-                              color: Colors.white,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),

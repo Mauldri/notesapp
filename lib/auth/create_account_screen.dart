@@ -74,14 +74,14 @@ class _CreateAccountState extends State<CreateAccount> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const ListTile(
+                  ListTile(
                     title: Center(
                       child: Text(
                         "Create a New Account",
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: Colors.teal,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
@@ -95,8 +95,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      // ignore: deprecated_member_use
-                      color: Colors.grey.withOpacity(.1),
+                      color: Theme.of(context).colorScheme.surfaceVariant,
                     ),
                     child: TextFormField(
                       validator: (value) {
@@ -123,8 +122,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      // ignore: deprecated_member_use
-                      color: Colors.grey.withOpacity(.1),
+                      color: Theme.of(context).colorScheme.surfaceVariant,
                     ),
                     child: TextFormField(
                       validator: (value) {
@@ -142,7 +140,9 @@ class _CreateAccountState extends State<CreateAccount> {
                         hintText: "Password",
                         suffixIcon: IconButton(
                           onPressed: () {
-                            isVisiblePassword = !isVisiblePassword;
+                            setState(() {
+                              isVisiblePassword = !isVisiblePassword;
+                            });
                           },
                           icon: Icon(isVisiblePassword
                               ? Icons.visibility
@@ -160,8 +160,7 @@ class _CreateAccountState extends State<CreateAccount> {
                     ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(6),
-                      // ignore: deprecated_member_use
-                      color: Colors.grey.withOpacity(.1),
+                      color: Theme.of(context).colorScheme.surfaceVariant,
                     ),
                     child: TextFormField(
                       validator: (value) {
@@ -182,8 +181,10 @@ class _CreateAccountState extends State<CreateAccount> {
                         hintText: "Confirm Password",
                         suffixIcon: IconButton(
                           onPressed: () {
-                            isVisibleConfirmPassword =
-                                !isVisibleConfirmPassword;
+                            setState(() {
+                              isVisibleConfirmPassword =
+                                  !isVisibleConfirmPassword;
+                            });
                           },
                           icon: Icon(isVisibleConfirmPassword
                               ? Icons.visibility
@@ -204,8 +205,6 @@ class _CreateAccountState extends State<CreateAccount> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                            Colors.teal, // Warna latar belakang tombol
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
@@ -213,13 +212,11 @@ class _CreateAccountState extends State<CreateAccount> {
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.person_add_alt_1,
-                              color: Colors.white), // Icon putih
+                          Icon(Icons.person_add_alt_1),
                           SizedBox(width: 8),
                           Text(
                             "Create Account",
                             style: TextStyle(
-                              color: Colors.white, // Warna teks putih
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),

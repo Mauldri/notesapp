@@ -10,15 +10,14 @@ class UserModel {
   });
 
   factory UserModel.fromMap(Map<String, dynamic> json) => UserModel(
-    userId: json['userid'],
-    userName: json['username'],
-    userPassword: json['userpassword'],
-    );
+    userId: json['userId'],
+    userName: json['userName'],
+    userPassword: json['userPassword'],
+  );
 
-    Map<String, dynamic> toMap() => {
-      'userid': userId,
-      'username': userName,
-      'userpassword': userPassword,
-    };
-    
+  Map<String, dynamic> toMap() => {
+    'userId': userId,
+    'userName': userName,
+    'userPassword': userPassword,
+  };
 }
